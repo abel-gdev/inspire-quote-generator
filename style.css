@@ -1,0 +1,131 @@
+/* =====================
+   CSS VARIABLES
+===================== */
+
+:root {
+  --bg-dark: radial-gradient(circle at top, #0f1225, #05060f);
+  --bg-light: radial-gradient(circle at top, #eef1ff, #dfe4ff);
+
+  --card-dark: rgba(255, 255, 255, 0.08);
+  --card-light: rgba(255, 255, 255, 0.65);
+
+  --text-dark: #ffffff;
+  --text-light: #0f1225;
+
+  --accent: #7c7cff;
+}
+
+
+
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+body.light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+
+.app {
+  width: 90%;
+  max-width: 420px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 600;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* =====================
+   QUOTE CARD
+===================== */
+
+.quote-card {
+  background: var(--card-dark);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: background 0.3s ease;
+}
+
+body.light .quote-card {
+  background: var(--card-light);
+}
+
+#quote {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+#author {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+/* =====================
+   BUTTON
+===================== */
+
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #7c7cff, #9f7cff);
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* =====================
+   THEME OVERLAY
+===================== */
+
+#theme-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-light);
+  pointer-events: none;
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 0.6s ease-in-out;
+  z-index: 10;
+}
+
+body.dark-transition #theme-overlay {
+  background: var(--bg-dark);
+}
+
+body.theme-animate #theme-overlay {
+  clip-path: circle(150% at var(--x) var(--y));
+}
